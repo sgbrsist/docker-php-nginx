@@ -1,4 +1,4 @@
-ARG ALPINE_VERSION=3.21
+ARG ALPINE_VERSION=3.25
 # FROM alpine:${ALPINE_VERSION}
 FROM php:8.4-fpm-alpine${ALPINE_VERSION} AS base
 LABEL Maintainer="Wesley Schons dos Santos <wesley@sgbr.com.br>"

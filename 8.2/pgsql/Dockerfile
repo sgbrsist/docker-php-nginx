@@ -1,4 +1,4 @@
-ARG ALPINE_VERSION=3.19
+ARG ALPINE_VERSION=3.22
 FROM alpine:${ALPINE_VERSION}
 LABEL Maintainer="Wesley Schons dos Santos <wesley@sgbr.com.br>"
 LABEL Description="Lightweight container with Nginx 1.22 & PHP 8.1 based on Alpine Linux."
@@ -62,7 +62,10 @@ COPY config/php.ini /etc/php82/conf.d/custom.ini
 COPY config/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # Make sure files/folders needed by the processes are accessable when they run under the nobody user
-RUN chown -R nobody.nobody /var/www/app /run /var/lib/nginx /var/log/nginx
+RUN chown -R nobody:nobody /var/www/app /run /var/lib/nginx /var/log/nginx
+
+# Set Alias for php to run
+RUN ln -s /usr/bin/php82 /usr/bin/php && chmod +x /usr/bin/php
 
 # Switch to use a non-root user from here on
 USER nobody

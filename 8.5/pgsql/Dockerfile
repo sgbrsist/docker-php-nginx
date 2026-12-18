@@ -1,4 +1,4 @@
-ARG ALPINE_VERSION=3.23
+ARG ALPINE_VERSION=3.25
 FROM alpine:${ALPINE_VERSION}
 # FROM php:8.5-fpm-alpine${ALPINE_VERSION} AS base
 LABEL Maintainer="Wesley Schons dos Santos <wesley@sgbr.com.br>"
@@ -70,7 +70,7 @@ COPY config/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 RUN chown -R nobody:nobody /var/www/app /run /var/lib/nginx /var/log/nginx /tmp
 
 # Set Alias for php to run
-RUN ln -s /usr/bin/php85 /usr/bin/php && chmod +x /usr/bin/php
+RUN ln -sf /usr/bin/php85 /usr/bin/php && chmod +x /usr/bin/php
 
 # Switch to use a non-root user from here on
 USER nobody
